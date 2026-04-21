@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LG TLL Channel Editor</title>
+<style>
+  :root {
+    --bg:#0f0f13;--bg2:#18181f;--bg3:#22222c;
+    --border:#2e2e3a;--border2:#3a3a4a;
+    --text:#e8e8f0;--text2:#9090a8;--text3:#5a5a70;
+    --accent:#4f8ef7;--accent2:#2d5fc4;
+    --green:#3ecf8e;--red:#f76e6e;--yellow:#f7c74f;--orange:#f79c4f;
+    --radius:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;min-height:100vh;}
+  [dir=rtl] body,[dir=rtl] *{font-family:'Segoe UI',Tahoma,'Arial Unicode MS',sans-serif;}
+
+  header{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:12px;}
+  .logo{font-size:16px;font-weight:700;color:var(--accent);}
+  .logo span{color:var(--text2);font-weight:400;}
+  .model-badge{background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--text2);}
+  .lang-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:var(--radius);padding:5px 12px;font-size:13px;cursor:pointer;font-weight:600;}
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  .drop-zone{border:2px dashed var(--border2);border-radius:12px;padding:60px 40px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;margin:32px;}
+  .drop-zone:hover,.drop-zone.drag{border-color:var(--accent);background:rgba(79,142,247,.06);}
+  .drop-zone h2{font-size:18px;margin-bottom:8px;}
+  .drop-zone p{color:var(--text2);font-size:13px;}
+  .drop-zone input{display:none;}
+  .btn-upload{display:inline-block;margin-top:16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;}
+  .btn-upload:hover{background:var(--accent2);}
+
+  .app{display:none;flex-direction:column;height:calc(100vh - 50px);}
+  .app.visible{display:flex;}
+
+  .toolbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:7px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .search-wrap{position:relative;flex:1;min-width:140px;max-width:240px;}
+  .search-wrap input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:6px 10px 6px 28px;font-size:13px;outline:none;}
+  [dir=rtl] .search-wrap input{padding:6px 28px 6px 10px;}
+  .search-wrap input:focus{border-color:var(--accent);}
+  .search-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px;pointer-events:none;}
+  [dir=rtl] .search-icon{left:auto;right:8px;}
+  select{background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:6px 8px;font-size:13px;outline:none;cursor:pointer;}
+  select:focus{border-color:var(--accent);}
+  .btn{border:1px solid var(--border2);background:var(--bg3);color:var(--text);border-radius:var(--radius);padding:6px 11px;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap;}
+  .btn:hover:not(:disabled){background:var(--bg2);border-color:var(--text3);}
+  .btn:disabled{opacity:.35;cursor:default;}
+  .btn.danger{border-color:#7a2020;color:var(--red);}
+  .btn.danger:hover:not(:disabled){background:#2a1010;border-color:var(--red);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  .btn.primary:hover{background:var(--accent2);border-color:var(--accent2);}
+  .btn.success{background:#0d3d25;border-color:#1a7a50;color:var(--green);}
+  .btn.success:hover{background:#0f4a2c;}
+  .btn.move{border-color:#4a3a10;color:var(--yellow);}
+  .btn.move:hover:not(:disabled){background:#2a2010;border-color:var(--yellow);}
+  .move-group{display:flex;align-items:center;gap:4px;}
+  .move-num-input{background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:6px 8px;font-size:13px;width:68px;outline:none;text-align:center;}
+  .move-num-input:focus{border-color:var(--yellow);}
+  .sep{width:1px;height:22px;background:var(--border);flex-shrink:0;}
+  .sel-count{font-size:12px;color:var(--accent);font-weight:600;min-width:65px;}
+
+  .stats-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:5px 14px;display:flex;gap:16px;font-size:12px;}
+  .stat{display:flex;align-items:center;gap:4px;}
+  .stat-dot{width:7px;height:7px;border-radius:50%;}
+  .stat-val{font-weight:600;}
+  .stat-lbl{color:var(--text2);}
+
+  .table-wrap{flex:1;overflow-y:auto;overflow-x:hidden;}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  thead{position:sticky;top:0;z-index:10;background:var(--bg2);}
+  thead th{padding:8px 9px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+  [dir=rtl] thead th{text-align:right;}
+  thead th:hover{color:var(--text2);}
+  th.ch-check{width:34px;}
+  th.ch-num{width:72px;}
+  th.ch-name{width:auto;}
+  th.ch-type{width:68px;}
+  th.ch-status{width:115px;}
+  th.ch-actions{width:138px;text-align:center;cursor:default;}
+  tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
+  tbody tr:hover{background:var(--bg2);}
+  tbody tr.selected{background:rgba(79,142,247,.1);}
+  tbody tr.row-deleted td{opacity:.4;}
+  td{padding:6px 9px;vertical-align:middle;}
+  td.ch-num-cell input{background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:4px;padding:2px 5px;width:56px;font-size:13px;outline:none;}
+  td.ch-num-cell input:focus{border-color:var(--accent);color:var(--text);}
+  td.ch-name-cell{font-weight:500;}
+  td.ch-name-cell input{background:transparent;border:none;color:var(--text);font:inherit;width:100%;outline:none;border-bottom:1px solid transparent;transition:border-color .15s;}
+  td.ch-name-cell input:focus{border-bottom-color:var(--accent);}
+  .badge{display:inline-block;padding:2px 6px;border-radius:20px;font-size:11px;font-weight:600;}
+  .badge-tv{background:#0d2d4a;color:#5aadff;}
+  .badge-radio{background:#2a1a0d;color:#f79c4f;}
+  .flag{display:inline-block;padding:1px 4px;border-radius:3px;font-size:10px;font-weight:700;margin-right:2px;}
+  [dir=rtl] .flag{margin-right:0;margin-left:2px;}
+  .flag-blocked{background:#3a1010;color:var(--red);}
+  .flag-skipped{background:#1a2a0d;color:var(--green);}
+  .flag-hidden{background:#2a200d;color:var(--yellow);}
+  .flag-deleted{background:#2a1a1a;color:#f76e6eaa;}
+  .actions-cell{display:flex;justify-content:center;gap:2px;}
+  .icon-btn{background:none;border:none;color:var(--text3);cursor:pointer;padding:3px 4px;border-radius:4px;font-size:13px;transition:color .15s,background .15s;}
+  .icon-btn:hover{color:var(--text);background:var(--bg3);}
+  .icon-btn.up-btn:hover,.icon-btn.dn-btn:hover{color:var(--yellow);background:#2a200d;}
+  .icon-btn.del:hover{color:var(--red);background:#2a1010;}
+
+  .empty{text-align:center;padding:60px;color:var(--text3);font-size:15px;}
+
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:center;justify-content:center;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:22px;width:420px;max-width:90vw;}
+  .modal h3{font-size:16px;margin-bottom:10px;}
+  .modal p{color:var(--text2);font-size:13px;margin-bottom:16px;line-height:1.5;}
+  .modal label{font-size:12px;color:var(--text2);display:block;margin-bottom:4px;}
+  .modal input,.modal select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:8px 10px;font-size:14px;outline:none;margin-bottom:10px;}
+  .modal input:focus,.modal select:focus{border-color:var(--accent);}
+  .modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px;}
+
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 16px;font-size:13px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
+  .toast.show{opacity:1;}
+
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LG TLL <span id="hdrSub">Channel Editor</span></div>
+  <div class="model-badge" id="modelBadge" style="display:none"></div>
+  <div style="flex:1"></div>
+  <button class="btn success" id="exportBtn" style="display:none" onclick="exportFile()" data-i="exportBtn"></button>
+  <button class="btn" id="loadNewBtn" style="display:none" onclick="loadNew()" data-i="loadNewBtn"></button>
+  <button class="lang-btn" onclick="toggleLang()" id="langBtn">عربي</button>
+</header>
+
+<div id="dropZone" class="drop-zone" ondragover="onDrag(event)" ondragleave="offDrag(event)" ondrop="onDrop(event)">
+  <h2 id="dzTitle">📺 LG TLL Channel Editor</h2>
+  <p id="dzDesc">Drop your <strong>GlobalClone*.TLL</strong> file here, or click to browse</p>
+  <input type="file" id="fileInput" accept=".TLL,.tll,.xml" onchange="loadFile(this.files[0])">
+  <button class="btn-upload" onclick="document.getElementById('fileInput').click()" id="dzBtn">Choose File</button>
+  <p style="margin-top:12px;font-size:12px;color:#5a5a70" id="dzHint">Supports LG Smart TV channel backup files (.TLL)</p>
+</div>
+
+<div class="app" id="appView">
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" oninput="applyFilters()" data-ph-en="Search channels…" data-ph-ar="البحث في القنوات…" placeholder="Search channels…">
+    </div>
+    <select id="typeFilter" onchange="applyFilters()">
+      <option value="" data-en="All types" data-ar="كل الأنواع">All types</option>
+      <option value="1" data-en="TV only" data-ar="تلفاز فقط">TV only</option>
+      <option value="2" data-en="Radio only" data-ar="راديو فقط">Radio only</option>
+    </select>
+    <select id="statusFilter" onchange="applyFilters()">
+      <option value="" data-en="All status" data-ar="كل الحالات">All status</option>
+      <option value="active" data-en="Active" data-ar="نشط">Active</option>
+      <option value="isdeleted" data-en="isDeleted flag" data-ar="مُعلَّم كمحذوف">isDeleted flag</option>
+      <option value="blocked" data-en="Blocked" data-ar="محجوب">Blocked</option>
+      <option value="skipped" data-en="Skipped" data-ar="متجاوز">Skipped</option>
+    </select>
+    <div class="sep"></div>
+    <button class="btn" onclick="selectAll()"  data-i="selAll"></button>
+    <button class="btn" onclick="selectZero()" data-i="selZero"></button>
+    <button class="btn" onclick="selectNone()" data-i="desel"></button>
+    <div class="sel-count" id="selCount">0</div>
+    <div class="sep"></div>
+    <div class="move-group">
+      <button class="btn move" id="btnMoveTop" onclick="moveToTop()" disabled data-i="moveTop"></button>
+      <input type="number" class="move-num-input" id="moveNumInput" min="1" max="9999" placeholder="10" title="Target channel number">
+      <button class="btn move" id="btnMoveNum" onclick="moveToNumber()" disabled data-i="moveNum"></button>
+    </div>
+    <div class="sep"></div>
+    <button class="btn"        id="btnBlock"   onclick="bulkBlock()"     disabled data-i="block"></button>
+    <button class="btn"        id="btnSkip"    onclick="bulkSkip()"      disabled data-i="skip"></button>
+    <button class="btn"        id="btnRestore" onclick="bulkRestore()"   disabled data-i="restore"></button>
+    <button class="btn danger" id="btnDelete"  onclick="confirmDelete()" disabled data-i="del"></button>
+    <button class="btn danger" id="btnPurge"   onclick="confirmPurge()"          data-i="purge"></button>
+    <div class="sep"></div>
+    <button class="btn" onclick="sortBy('prNum')"   data-i="sortNum"></button>
+    <button class="btn" onclick="sortBy('vchName')" data-i="sortAZ"></button>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-dot" style="background:#5aadff"></div><span class="stat-val" id="statTV">0</span><span class="stat-lbl" data-i="stTV"> TV</span></div>
+    <div class="stat"><div class="stat-dot" style="background:#f79c4f"></div><span class="stat-val" id="statRadio">0</span><span class="stat-lbl" data-i="stRadio"> Radio</span></div>
+    <div class="stat"><div class="stat-dot" style="background:#f76e6e"></div><span class="stat-val" id="statDeleted">0</span><span class="stat-lbl" data-i="stDel"> isDeleted</span></div>
+    <div class="stat"><div class="stat-dot" style="background:#f7c74f"></div><span class="stat-val" id="statBlocked">0</span><span class="stat-lbl" data-i="stBlk"> Blocked</span></div>
+    <div class="stat"><div class="stat-dot" style="background:#888"></div><span class="stat-val" id="statTotal">0</span><span class="stat-lbl" data-i="stShown"> Shown</span></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="ch-check"><input type="checkbox" id="checkAll" onchange="toggleAll(this)"></th>
+          <th class="ch-num"     onclick="sortBy('prNum')"   data-i="thNum">#</th>
+          <th class="ch-name"    onclick="sortBy('vchName')" data-i="thName">Name</th>
+          <th class="ch-type"    data-i="thType">Type</th>
+          <th class="ch-status"  data-i="thStatus">Status</th>
+          <th class="ch-actions" data-i="thActions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="channelList"></tbody>
+    </table>
+    <div class="empty" id="emptyMsg" style="display:none" data-i="noMatch">No channels match your filter.</div>
+  </div>
+</div>
+
+<!-- Confirm delete -->
+<div class="overlay" id="confirmModal">
+  <div class="modal">
+    <h3 id="confirmTitle">🗑 Permanently delete?</h3>
+    <p id="confirmMsg"></p>
+    <div class="modal-btns">
+      <button class="btn" onclick="closeConfirm()" data-i="cancel">Cancel</button>
+      <button class="btn danger" onclick="doDelete()" data-i="delPerm">Delete permanently</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit channel -->
+<div class="overlay" id="editModal">
+  <div class="modal">
+    <h3 data-i="editTitle">✏️ Edit Channel</h3>
+    <label data-i="editNumLbl">Channel Number</label>
+    <input type="number" id="editNum" min="0" max="9999">
+    <label data-i="editNameLbl">Channel Name</label>
+    <input type="text" id="editName" maxlength="40">
+    <label data-i="editStatusLbl">Status</label>
+    <select id="editStatus">
+      <option value="active"   data-en="Active"  data-ar="نشط">Active</option>
+      <option value="blocked"  data-en="Blocked" data-ar="محجوب">Blocked</option>
+      <option value="skipped"  data-en="Skipped" data-ar="متجاوز">Skipped</option>
+      <option value="hidden"   data-en="Hidden"  data-ar="مخفي">Hidden</option>
+    </select>
+    <div class="modal-btns">
+      <button class="btn" onclick="closeEdit()" data-i="cancel">Cancel</button>
+      <button class="btn primary" onclick="saveEdit()" data-i="save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── I18N ── */
+const T = {
+  en: {
+    hdrSub:'Channel Editor', langBtn:'عربي',
+    exportBtn:'⬇ Export TLL', loadNewBtn:'Load New File',
+    dzTitle:'📺 LG TLL Channel Editor',
+    dzDesc:'Drop your <strong>GlobalClone*.TLL</strong> file here, or click to browse',
+    dzBtn:'Choose File', dzHint:'Supports LG Smart TV channel backup files (.TLL)',
+    selAll:'Select All', selZero:'Select Ch 0', desel:'Deselect',
+    moveTop:'⬆ Move to Top', moveNum:'⬆ Move to #',
+    block:'🔒 Block', skip:'⏭ Skip', restore:'↩ Restore',
+    del:'🗑 Delete', purge:'🧹 Purge isDeleted',
+    sortNum:'Sort #', sortAZ:'Sort A-Z',
+    stTV:' TV', stRadio:' Radio', stDel:' isDeleted', stBlk:' Blocked', stShown:' Shown',
+    thNum:'# Num', thName:'Channel Name', thType:'Type', thStatus:'Status', thActions:'Actions',
+    noMatch:'No channels match your filter.',
+    cancel:'Cancel', delPerm:'Delete permanently',
+    editTitle:'✏️ Edit Channel', editNumLbl:'Channel Number', editNameLbl:'Channel Name', editStatusLbl:'Status',
+    save:'Save',
+    confirmTitle:'🗑 Permanently delete?',
+    selCountSuffix:' selected',
+    badgeTV:'TV', badgeRadio:'Radio',
+    flagDel:'DEL', flagBlk:'BLK', flagSkp:'SKP', flagHid:'HID', flagActive:'Active',
+    blockTip:'Block', unblockTip:'Unblock',
+    toastLoaded:'Loaded {n} channels',
+    toastDeleted:'Deleted {n} channel(s) permanently',
+    toastMoved:'Moved {n} channel(s) to # {from}–{to}',
+    toastMovedNum:'Moved {n} channel(s) starting at # {num}',
+    toastBlocked:'Blocked {n} channel(s)',
+    toastSkipped:'Skipped {n} channel(s)',
+    toastRestored:'Restored {n} channel(s)',
+    toastSelZero:'Selected {n} channel(s) with number 0',
+    toastExported:'Exported {name}',
+    toastEdited:'Channel updated',
+    toastNoPurge:'No isDeleted channels found',
+    confirmDeleteMsg:'Permanently remove {n} channel(s) from the file. This cannot be undone.',
+    confirmPurgeMsg:'Permanently remove {n} channel(s) flagged as isDeleted? Cannot be undone.',
+    confirmOneMsg:'Permanently remove "{name}" from the file? Cannot be undone.',
+    moveNumPlaceholder:'10',
+  },
+  ar: {
+    hdrSub:'محرر القنوات', langBtn:'English',
+    exportBtn:'⬇ تصدير TLL', loadNewBtn:'تحميل ملف جديد',
+    dzTitle:'📺 محرر قنوات LG TLL',
+    dzDesc:'اسحب ملف <strong>GlobalClone*.TLL</strong> هنا أو اضغط للتصفح',
+    dzBtn:'اختر ملفاً', dzHint:'يدعم ملفات النسخ الاحتياطي لتلفزيونات LG الذكية (.TLL)',
+    selAll:'تحديد الكل', selZero:'تحديد القناة 0', desel:'إلغاء التحديد',
+    moveTop:'⬆ نقل للأعلى', moveNum:'⬆ نقل إلى رقم',
+    block:'🔒 حجب', skip:'⏭ تخطي', restore:'↩ استعادة',
+    del:'🗑 حذف', purge:'🧹 حذف المعلَّمة',
+    sortNum:'ترتيب رقمي', sortAZ:'ترتيب أبجدي',
+    stTV:' تلفاز', stRadio:' راديو', stDel:' محذوفة', stBlk:' محجوبة', stShown:' معروضة',
+    thNum:'رقم', thName:'اسم القناة', thType:'النوع', thStatus:'الحالة', thActions:'إجراءات',
+    noMatch:'لا توجد قنوات تطابق الفلتر.',
+    cancel:'إلغاء', delPerm:'حذف نهائي',
+    editTitle:'✏️ تعديل القناة', editNumLbl:'رقم القناة', editNameLbl:'اسم القناة', editStatusLbl:'الحالة',
+    save:'حفظ',
+    confirmTitle:'🗑 حذف نهائي؟',
+    selCountSuffix:' محدد',
+    badgeTV:'تلفاز', badgeRadio:'راديو',
+    flagDel:'محذوف', flagBlk:'محجوب', flagSkp:'متجاوز', flagHid:'مخفي', flagActive:'نشط',
+    blockTip:'حجب', unblockTip:'رفع الحجب',
+    toastLoaded:'تم تحميل {n} قناة',
+    toastDeleted:'تم حذف {n} قناة نهائياً',
+    toastMoved:'تم نقل {n} قناة إلى # {from}–{to}',
+    toastMovedNum:'تم نقل {n} قناة ابتداءً من # {num}',
+    toastBlocked:'تم حجب {n} قناة',
+    toastSkipped:'تم تخطي {n} قناة',
+    toastRestored:'تم استعادة {n} قناة',
+    toastSelZero:'تم تحديد {n} قناة برقم 0',
+    toastExported:'تم التصدير: {name}',
+    toastEdited:'تم تحديث القناة',
+    toastNoPurge:'لا توجد قنوات معلَّمة كمحذوفة',
+    confirmDeleteMsg:'سيتم حذف {n} قناة نهائياً من الملف. لا يمكن التراجع.',
+    confirmPurgeMsg:'حذف {n} قناة معلَّمة كمحذوفة نهائياً؟ لا يمكن التراجع.',
+    confirmOneMsg:'حذف "{name}" نهائياً من الملف؟ لا يمكن التراجع.',
+    moveNumPlaceholder:'10',
+  }
+};
+
+let lang = 'en';
+function t(key, vars) {
+  let s = T[lang][key] || T.en[key] || key;
+  if (vars) Object.keys(vars).forEach(k => s = s.replace('{'+k+'}', vars[k]));
+  return s;
+}
+
+function applyLang() {
+  const isAr = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = isAr ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = t('langBtn');
+  document.getElementById('hdrSub').textContent  = t('hdrSub');
+  document.getElementById('dzTitle').textContent = '📺 ' + (isAr ? 'محرر قنوات LG TLL' : 'LG TLL Channel Editor');
+  document.getElementById('dzDesc').innerHTML    = t('dzDesc');
+  document.getElementById('dzBtn').textContent   = t('dzBtn');
+  document.getElementById('dzHint').textContent  = t('dzHint');
+  document.getElementById('search').placeholder  = isAr ? 'البحث في القنوات…' : 'Search channels…';
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const k = el.dataset.i;
+    if (T[lang][k] !== undefined) el.textContent = T[lang][k];
+  });
+  document.querySelectorAll('option[data-en]').forEach(opt => {
+    opt.textContent = isAr ? opt.dataset.ar : opt.dataset.en;
+  });
+  document.getElementById('moveNumInput').placeholder = t('moveNumPlaceholder');
+  if (filtered.length) renderTable();
+}
+
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  applyLang();
+}
+
+/* ── STATE ── */
+let xmlDoc=null, dtvParent=null;
+let originalFileName='GlobalClone00001.TLL';
+let channels=[], filtered=[];
+let sortKey='prNum', sortAsc=true;
+let editIdx=null, lastCheckedFi=null;
+let pendingDeleteIdxs=[];
+
+/* ── FILE LOAD ── */
+function onDrag(e){e.preventDefault();document.getElementById('dropZone').classList.add('drag');}
+function offDrag(e){document.getElementById('dropZone').classList.remove('drag');}
+function onDrop(e){e.preventDefault();offDrag(e);const f=e.dataTransfer.files[0];if(f)loadFile(f);}
+
+function loadFile(file) {
+  if (!file) return;
+  originalFileName = file.name;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const parser = new DOMParser();
+    xmlDoc = parser.parseFromString(e.target.result, 'text/xml');
+    if (xmlDoc.querySelector('parsererror')) { alert('Invalid TLL file'); return; }
+    dtvParent = xmlDoc.querySelector('DTV');
+    if (!dtvParent) { alert('No DTV section found'); return; }
+    parseChannels();
+    document.getElementById('dropZone').style.display='none';
+    document.getElementById('appView').classList.add('visible');
+    document.getElementById('exportBtn').style.display='';
+    document.getElementById('loadNewBtn').style.display='';
+    const model=xmlDoc.querySelector('ModelName');
+    if(model){document.getElementById('modelBadge').textContent='📺 '+model.textContent;document.getElementById('modelBadge').style.display='';}
+    applyLang();
+    applyFilters();
+    showToast(t('toastLoaded',{n:channels.length}));
+  };
+  reader.readAsText(file,'UTF-8');
+}
+
+function parseChannels() {
+  channels=[];
+  dtvParent.querySelectorAll(':scope > ITEM').forEach((item,i)=>{
+    channels.push({
+      idx:i, el:item,
+      prNum:    parseInt(item.querySelector('prNum')?.textContent||'0'),
+      vchName:  item.querySelector('vchName')?.textContent||'',
+      serviceType: item.querySelector('serviceType')?.textContent||'1',
+      isBlocked:   item.querySelector('isBlocked')?.textContent==='1',
+      isSkipped:   item.querySelector('isSkipped')?.textContent==='1',
+      isInvisable: item.querySelector('isInvisable')?.textContent==='1',
+      isDeleted:   item.querySelector('isDeleted')?.textContent==='1',
+      selected:false
+    });
+  });
+}
+
+/* ── XML HELPERS ── */
+function setField(ch,field,val){const el=ch.el.querySelector(field);if(el)el.textContent=String(val);}
+function nameToHex(n){let h='';for(let i=0;i<n.length;i++)h+=n.charCodeAt(i).toString(16).padStart(2,'0');return h;}
+function updateChannelName(ch,name){ch.vchName=name;setField(ch,'vchName',name);setField(ch,'hexVchName',nameToHex(name));setField(ch,'lengthOfVchName',name.length);setField(ch,'notConvertedLengthOfVchName',name.length);}
+function updateChannelNum(ch,num){if(isNaN(num))return;ch.prNum=num;setField(ch,'prNum',num);}
+function setBlocked(ch,v){ch.isBlocked=v;setField(ch,'isBlocked',v?'1':'0');}
+function setSkipped(ch,v){ch.isSkipped=v;setField(ch,'isSkipped',v?'1':'0');}
+function setHidden(ch,v){ch.isInvisable=v;setField(ch,'isInvisable',v?'1':'0');}
+
+/* ── HARD DELETE ── */
+function hardDelete(idxList){
+  const s=new Set(idxList);
+  channels.filter(c=>s.has(c.idx)).forEach(c=>c.el.parentNode.removeChild(c.el));
+  channels=channels.filter(c=>!s.has(c.idx));
+  channels.forEach((c,i)=>c.idx=i);
+  lastCheckedFi=null;
+}
+function confirmDelete(){
+  const sel=channels.filter(c=>c.selected);if(!sel.length)return;
+  pendingDeleteIdxs=sel.map(c=>c.idx);
+  document.getElementById('confirmTitle').textContent=t('confirmTitle');
+  document.getElementById('confirmMsg').textContent=t('confirmDeleteMsg',{n:sel.length});
+  document.getElementById('confirmModal').classList.add('open');
+}
+function confirmPurge(){
+  const toDel=channels.filter(c=>c.isDeleted);
+  if(!toDel.length){showToast(t('toastNoPurge'));return;}
+  pendingDeleteIdxs=toDel.map(c=>c.idx);
+  document.getElementById('confirmTitle').textContent=t('confirmTitle');
+  document.getElementById('confirmMsg').textContent=t('confirmPurgeMsg',{n:toDel.length});
+  document.getElementById('confirmModal').classList.add('open');
+}
+function deleteOne(idx){
+  const ch=channels.find(c=>c.idx===idx);
+  pendingDeleteIdxs=[idx];
+  document.getElementById('confirmTitle').textContent=t('confirmTitle');
+  document.getElementById('confirmMsg').textContent=t('confirmOneMsg',{name:ch?ch.vchName||'(unnamed)':'?'});
+  document.getElementById('confirmModal').classList.add('open');
+}
+function closeConfirm(){document.getElementById('confirmModal').classList.remove('open');pendingDeleteIdxs=[];}
+function doDelete(){
+  const n=pendingDeleteIdxs.length;
+  hardDelete(pendingDeleteIdxs);
+  pendingDeleteIdxs=[];
+  closeConfirm();applyFilters();
+  showToast(t('toastDeleted',{n}));
+}
+
+/* ── MOVE TO TOP ── */
+function moveSelectedTo(startNum) {
+  const sel=filtered.filter(c=>c.selected);
+  if(!sel.length)return false;
+  sel.sort((a,b)=>a.prNum-b.prNum);
+  const selSet=new Set(sel.map(c=>c.idx));
+  const newSlots=new Set(sel.map((_,i)=>startNum+i));
+  channels.filter(c=>!selSet.has(c.idx)&&newSlots.has(c.prNum)).forEach(c=>updateChannelNum(c,c.prNum+sel.length));
+  sel.forEach((ch,i)=>updateChannelNum(ch,startNum+i));
+  sel.slice().reverse().forEach(ch=>dtvParent.insertBefore(ch.el,dtvParent.firstChild));
+  channels.forEach(c=>c.selected=false);
+  lastCheckedFi=null;
+  return sel.length;
+}
+
+function moveToTop(){
+  const allNums=channels.map(c=>c.prNum).filter(n=>n>=0);
+  const minNum=allNums.length?Math.min(...allNums):1;
+  const n=moveSelectedTo(minNum);
+  if(n===false)return;
+  sortKey='prNum';sortAsc=true;
+  applyFilters();
+  showToast(t('toastMoved',{n,from:minNum,to:minNum+n-1}));
+}
+
+function moveToNumber(){
+  const raw=parseInt(document.getElementById('moveNumInput').value);
+  if(isNaN(raw)||raw<0){showToast('⚠ '+( lang==='ar'?'أدخل رقماً صحيحاً':'Enter a valid number'));return;}
+  const n=moveSelectedTo(raw);
+  if(n===false)return;
+  sortKey='prNum';sortAsc=true;
+  applyFilters();
+  showToast(t('toastMovedNum',{n,num:raw}));
+}
+
+/* ── FILTERS & RENDER ── */
+function applyFilters(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const type=document.getElementById('typeFilter').value;
+  const st=document.getElementById('statusFilter').value;
+  filtered=channels.filter(ch=>{
+    if(q&&!ch.vchName.toLowerCase().includes(q)&&!String(ch.prNum).includes(q))return false;
+    if(type&&ch.serviceType!==type)return false;
+    if(st==='active'&&(ch.isBlocked||ch.isSkipped||ch.isInvisable||ch.isDeleted))return false;
+    if(st==='isdeleted'&&!ch.isDeleted)return false;
+    if(st==='blocked'&&!ch.isBlocked)return false;
+    if(st==='skipped'&&!ch.isSkipped)return false;
+    return true;
+  });
+  filtered.sort((a,b)=>{
+    let av=sortKey==='prNum'?a.prNum:a.vchName.toLowerCase();
+    let bv=sortKey==='prNum'?b.prNum:b.vchName.toLowerCase();
+    return sortAsc?(av>bv?1:av<bv?-1:0):(av<bv?1:av>bv?-1:0);
+  });
+  renderTable();updateStats();
+}
+
+function renderTable(){
+  const selCount=filtered.filter(c=>c.selected).length;
+  document.getElementById('selCount').textContent=selCount?selCount+t('selCountSuffix'):'0';
+  ['btnDelete','btnBlock','btnSkip','btnRestore','btnMoveTop','btnMoveNum'].forEach(id=>
+    document.getElementById(id).disabled=selCount===0);
+
+  const tbody=document.getElementById('channelList');
+  if(!filtered.length){tbody.innerHTML='';document.getElementById('emptyMsg').style.display='';return;}
+  document.getElementById('emptyMsg').style.display='none';
+
+  tbody.innerHTML=filtered.map((ch,fi)=>{
+    const flags=[];
+    if(ch.isDeleted)  flags.push(`<span class="flag flag-deleted">${t('flagDel')}</span>`);
+    if(ch.isBlocked)  flags.push(`<span class="flag flag-blocked">${t('flagBlk')}</span>`);
+    if(ch.isSkipped)  flags.push(`<span class="flag flag-skipped">${t('flagSkp')}</span>`);
+    if(ch.isInvisable)flags.push(`<span class="flag flag-hidden">${t('flagHid')}</span>`);
+    const badge=ch.serviceType==='2'
+      ?`<span class="badge badge-radio">${t('badgeRadio')}</span>`
+      :`<span class="badge badge-tv">${t('badgeTV')}</span>`;
+    const safe=ch.vchName.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+    const blockTip=ch.isBlocked?t('unblockTip'):t('blockTip');
+    return `<tr class="${ch.selected?'selected':''} ${ch.isDeleted?'row-deleted':''}" id="row-${ch.idx}">
+      <td><input type="checkbox" ${ch.selected?'checked':''} onchange="toggleOne(${ch.idx},this,event)"></td>
+      <td class="ch-num-cell"><input type="number" value="${ch.prNum}"
+        onchange="updateChannelNum(channels.find(c=>c.idx===${ch.idx}),parseInt(this.value)||0)"
+        onfocus="this.select()"></td>
+      <td class="ch-name-cell"><input type="text" value="${safe}"
+        onchange="updateChannelName(channels.find(c=>c.idx===${ch.idx}),this.value)"
+        onfocus="this.select()"></td>
+      <td>${badge}</td>
+      <td>${flags.join('')||`<span style="color:var(--text3);font-size:11px">${t('flagActive')}</span>`}</td>
+      <td class="actions-cell">
+        <button class="icon-btn up-btn" title="▲" onclick="moveRowUp(${ch.idx})">▲</button>
+        <button class="icon-btn dn-btn" title="▼" onclick="moveRowDown(${ch.idx})">▼</button>
+        <button class="icon-btn" title="${t('editTitle')}" onclick="openEdit(${ch.idx})">✏️</button>
+        <button class="icon-btn" title="${blockTip}" onclick="toggleBlock(${ch.idx})">${ch.isBlocked?'🔓':'🔒'}</button>
+        <button class="icon-btn del" title="${t('del')}" onclick="deleteOne(${ch.idx})">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function updateStats(){
+  document.getElementById('statTV').textContent      =channels.filter(c=>c.serviceType==='1').length;
+  document.getElementById('statRadio').textContent   =channels.filter(c=>c.serviceType==='2').length;
+  document.getElementById('statDeleted').textContent =channels.filter(c=>c.isDeleted).length;
+  document.getElementById('statBlocked').textContent =channels.filter(c=>c.isBlocked).length;
+  document.getElementById('statTotal').textContent   =filtered.length;
+}
+
+/* ── SELECTION ── */
+function toggleOne(idx,cb,event){
+  const fi=filtered.findIndex(c=>c.idx===idx);if(fi===-1)return;
+  if(event&&event.shiftKey&&lastCheckedFi!==null){
+    const lo=Math.min(fi,lastCheckedFi),hi=Math.max(fi,lastCheckedFi);
+    for(let i=lo;i<=hi;i++)filtered[i].selected=cb.checked;
+  }else{filtered[fi].selected=cb.checked;lastCheckedFi=fi;}
+  renderTable();
+}
+function toggleAll(cb){filtered.forEach(c=>c.selected=cb.checked);lastCheckedFi=null;renderTable();}
+function selectAll() {filtered.forEach(c=>c.selected=true); lastCheckedFi=null;renderTable();}
+function selectNone(){channels.forEach(c=>c.selected=false);lastCheckedFi=null;renderTable();}
+function selectZero(){
+  channels.forEach(c=>c.selected=false);
+  const matched=filtered.filter(c=>c.prNum===0);
+  matched.forEach(c=>c.selected=true);lastCheckedFi=null;
+  renderTable();showToast(t('toastSelZero',{n:matched.length}));
+}
+
+/* ── BULK ACTIONS ── */
+function bulkBlock(){const sel=channels.filter(c=>c.selected);sel.forEach(c=>setBlocked(c,true));channels.forEach(c=>c.selected=false);lastCheckedFi=null;applyFilters();showToast(t('toastBlocked',{n:sel.length}));}
+function bulkSkip() {const sel=channels.filter(c=>c.selected);sel.forEach(c=>setSkipped(c,true));channels.forEach(c=>c.selected=false);lastCheckedFi=null;applyFilters();showToast(t('toastSkipped',{n:sel.length}));}
+function bulkRestore(){const sel=channels.filter(c=>c.selected);sel.forEach(c=>{setBlocked(c,false);setSkipped(c,false);setHidden(c,false);});channels.forEach(c=>c.selected=false);lastCheckedFi=null;applyFilters();showToast(t('toastRestored',{n:sel.length}));}
+function toggleBlock(idx){const ch=channels.find(c=>c.idx===idx);if(ch){setBlocked(ch,!ch.isBlocked);applyFilters();}}
+
+/* ── MOVE ROW UP / DOWN ── */
+function swapChannels(fi,fj){
+  const a=filtered[fi],b=filtered[fj];
+  const tmp=a.prNum;updateChannelNum(a,b.prNum);updateChannelNum(b,tmp);
+  filtered[fi]=b;filtered[fj]=a;
+  const ci=channels.indexOf(a),cj=channels.indexOf(b);
+  channels[ci]=b;channels[cj]=a;
+  const items=Array.from(dtvParent.querySelectorAll(':scope > ITEM'));
+  const ai=items.indexOf(a.el),bi=items.indexOf(b.el);
+  if(ai<bi)dtvParent.insertBefore(b.el,a.el);else dtvParent.insertBefore(a.el,b.el);
+}
+function moveRowUp(idx){
+  const fi=filtered.findIndex(c=>c.idx===idx);if(fi<=0)return;
+  swapChannels(fi,fi-1);renderTable();
+  requestAnimationFrame(()=>{const r=document.getElementById('row-'+filtered[fi-1].idx);if(r)r.scrollIntoView({block:'nearest'});});
+}
+function moveRowDown(idx){
+  const fi=filtered.findIndex(c=>c.idx===idx);if(fi<0||fi>=filtered.length-1)return;
+  swapChannels(fi,fi+1);renderTable();
+  requestAnimationFrame(()=>{const r=document.getElementById('row-'+filtered[fi+1].idx);if(r)r.scrollIntoView({block:'nearest'});});
+}
+
+/* ── SORT ── */
+function sortBy(key){if(sortKey===key)sortAsc=!sortAsc;else{sortKey=key;sortAsc=true;}applyFilters();}
+
+/* ── EDIT MODAL ── */
+function openEdit(idx){
+  editIdx=idx;const ch=channels.find(c=>c.idx===idx);
+  document.getElementById('editNum').value=ch.prNum;
+  document.getElementById('editName').value=ch.vchName;
+  let s='active';if(ch.isBlocked)s='blocked';else if(ch.isSkipped)s='skipped';else if(ch.isInvisable)s='hidden';
+  document.getElementById('editStatus').value=s;
+  document.getElementById('editModal').classList.add('open');
+}
+function closeEdit(){document.getElementById('editModal').classList.remove('open');editIdx=null;}
+function saveEdit(){
+  const ch=channels.find(c=>c.idx===editIdx);if(!ch)return closeEdit();
+  updateChannelNum(ch,parseInt(document.getElementById('editNum').value)||0);
+  updateChannelName(ch,document.getElementById('editName').value);
+  const s=document.getElementById('editStatus').value;
+  setBlocked(ch,s==='blocked');setSkipped(ch,s==='skipped');setHidden(ch,s==='hidden');
+  closeEdit();applyFilters();showToast(t('toastEdited'));
+}
+
+/* ── EXPORT ── */
+function exportFile(){
+  const serializer=new XMLSerializer();
+  let xmlStr=serializer.serializeToString(xmlDoc);
+  if(!xmlStr.startsWith('<?xml'))xmlStr='<?xml version="1.0" encoding="UTF-8"?>\r\n\r\n'+xmlStr;
+  xmlStr=xmlStr.replace(/\r?\n/g,'\r\n');
+  const blob=new Blob([xmlStr],{type:'text/xml;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=originalFileName;a.click();
+  URL.revokeObjectURL(a.href);showToast(t('toastExported',{name:originalFileName}));
+}
+
+function loadNew(){
+  xmlDoc=null;dtvParent=null;channels=[];filtered=[];
+  document.getElementById('appView').classList.remove('visible');
+  document.getElementById('dropZone').style.display='';
+  ['exportBtn','loadNewBtn'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('modelBadge').style.display='none';
+  document.getElementById('fileInput').value='';
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+document.querySelectorAll('.overlay').forEach(el=>{
+  el.addEventListener('click',e=>{
+    if(e.target!==el)return;
+    if(el.id==='confirmModal')closeConfirm();else closeEdit();
+  });
+});
+
+applyLang();
+</script>
+</body>
+</html>
