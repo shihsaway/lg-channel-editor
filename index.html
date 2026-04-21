@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,370 +9,134 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #080b10;
-  --bg2: #0e1118;
-  --bg3: #161b26;
-  --border: #1e2535;
-  --border2: #2a3347;
-  --text: #d8e0f0;
-  --text2: #7a8aaa;
-  --text3: #3d4d6a;
-  --accent: #3b82f6;
-  --accent2: #60a5fa;
-  --glow: rgba(59,130,246,.15);
-  --green: #22d3a0;
-  --yellow: #f5c842;
-  --red: #f87171;
-  --mono: 'IBM Plex Mono', monospace;
-  --display: 'Syne', sans-serif;
+  --bg:#080b10;--bg2:#0e1118;--bg3:#161b26;
+  --border:#1e2535;--border2:#2a3347;
+  --text:#d8e0f0;--text2:#7a8aaa;--text3:#3d4d6a;
+  --accent:#3b82f6;--accent2:#60a5fa;
+  --green:#22d3a0;--yellow:#f5c842;--red:#f87171;
+  --mono:'IBM Plex Mono',monospace;
+  --display:'Syne',sans-serif;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--display);
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--display);font-size:16px;line-height:1.6;overflow-x:hidden;}
+[dir=rtl] body,[dir=rtl] input,[dir=rtl] button,[dir=rtl] a{font-family:'Segoe UI',Tahoma,'Arial Unicode MS',var(--display),sans-serif;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.25;pointer-events:none;z-index:0;}
 
-/* ── GRID LINES BACKGROUND ── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 60px 60px;
-  opacity: .25;
-  pointer-events: none;
-  z-index: 0;
-}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,11,16,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;gap:28px;height:58px;}
+.nav-logo{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--accent2);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto;}
+[dir=rtl] .nav-logo{margin-right:0;margin-left:auto;}
+.nav-logo span{color:var(--text2);font-weight:400;}
+nav a{color:var(--text2);text-decoration:none;font-size:13px;transition:color .15s;font-family:var(--mono);}
+nav a:hover{color:var(--text);}
+.nav-cta{background:var(--accent);color:#fff!important;padding:7px 18px;border-radius:6px;font-weight:600!important;font-size:13px!important;transition:background .15s!important;}
+.nav-cta:hover{background:#2563eb!important;}
+.lang-toggle{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:var(--mono);transition:border-color .15s,color .15s;}
+.lang-toggle:hover{border-color:var(--accent2);color:var(--accent2);}
 
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(8,11,16,.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 40px;
-  display: flex; align-items: center; gap: 32px; height: 58px;
-}
-.nav-logo {
-  font-family: var(--mono);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--accent2);
-  text-decoration: none;
-  display: flex; align-items: center; gap: 8px;
-  margin-right: auto;
-}
-.nav-logo span { color: var(--text2); font-weight: 400; }
-nav a {
-  color: var(--text2); text-decoration: none; font-size: 14px;
-  transition: color .15s; font-family: var(--mono);
-}
-nav a:hover { color: var(--text); }
-.nav-cta {
-  background: var(--accent); color: #fff !important;
-  padding: 7px 18px; border-radius: 6px; font-weight: 600 !important;
-  font-size: 13px !important; transition: background .15s !important;
-}
-.nav-cta:hover { background: #2563eb !important; }
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px;}
+.hero-label{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:20px;padding:5px 14px;font-family:var(--mono);font-size:12px;color:var(--accent2);margin-bottom:28px;animation:fadeUp .6s ease both;}
+.hero-label::before{content:'●';font-size:8px;color:var(--green);}
+.hero h1{font-size:clamp(38px,7vw,86px);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:20px;animation:fadeUp .7s .1s ease both;}
+[dir=rtl] .hero h1{letter-spacing:0;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent2),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{color:var(--text2);max-width:520px;margin:0 auto 40px;font-family:var(--mono);font-size:13px;line-height:1.8;animation:fadeUp .7s .2s ease both;}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .7s .3s ease both;}
+.btn-primary{background:var(--accent);color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-size:15px;font-weight:600;font-family:var(--mono);transition:background .15s,transform .15s,box-shadow .15s;box-shadow:0 0 30px rgba(59,130,246,.3);}
+.btn-primary:hover{background:#2563eb;transform:translateY(-1px);box-shadow:0 0 40px rgba(59,130,246,.4);}
+.btn-ghost{color:var(--text2);text-decoration:none;padding:14px 28px;border-radius:8px;font-size:15px;font-family:var(--mono);border:1px solid var(--border2);transition:color .15s,border-color .15s;}
+.btn-ghost:hover{color:var(--text);border-color:var(--text3);}
+.hero-note{margin-top:20px;font-family:var(--mono);font-size:12px;color:var(--text3);animation:fadeUp .7s .4s ease both;}
+.hero-note span{color:var(--green);}
 
-/* ── HERO ── */
-.hero {
-  position: relative; z-index: 1;
-  min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center;
-  padding: 100px 24px 80px;
-}
-.hero-label {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(59,130,246,.1);
-  border: 1px solid rgba(59,130,246,.3);
-  border-radius: 20px;
-  padding: 5px 14px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent2);
-  margin-bottom: 28px;
-  animation: fadeUp .6s ease both;
-}
-.hero-label::before { content: '●'; font-size: 8px; color: var(--green); }
-.hero h1 {
-  font-size: clamp(42px, 7vw, 88px);
-  font-weight: 800;
-  line-height: 1.0;
-  letter-spacing: -2px;
-  margin-bottom: 20px;
-  animation: fadeUp .7s .1s ease both;
-}
-.hero h1 em {
-  font-style: normal;
-  background: linear-gradient(135deg, var(--accent2), var(--green));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.hero-sub {
-  font-size: 18px;
-  color: var(--text2);
-  max-width: 520px;
-  margin: 0 auto 40px;
-  font-family: var(--mono);
-  font-size: 14px;
-  line-height: 1.7;
-  animation: fadeUp .7s .2s ease both;
-}
-.hero-actions {
-  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-  animation: fadeUp .7s .3s ease both;
-}
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
-  text-decoration: none;
-  padding: 14px 32px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: var(--mono);
-  transition: background .15s, transform .15s, box-shadow .15s;
-  box-shadow: 0 0 30px rgba(59,130,246,.3);
-}
-.btn-primary:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 0 40px rgba(59,130,246,.4); }
-.btn-ghost {
-  color: var(--text2);
-  text-decoration: none;
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: var(--mono);
-  border: 1px solid var(--border2);
-  transition: color .15s, border-color .15s;
-}
-.btn-ghost:hover { color: var(--text); border-color: var(--text3); }
-.hero-note {
-  margin-top: 20px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text3);
-  animation: fadeUp .7s .4s ease both;
-}
-.hero-note span { color: var(--green); }
+/* SCREEN MOCK */
+.screen-wrap{position:relative;z-index:1;max-width:900px;margin:0 auto 100px;padding:0 24px;animation:fadeUp .8s .5s ease both;}
+.screen{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 60px rgba(59,130,246,.08);}
+.screen-bar{background:var(--bg3);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.screen-dots{display:flex;gap:6px;}
+.dot{width:10px;height:10px;border-radius:50%;}
+.screen-title{font-family:var(--mono);font-size:11px;color:var(--text3);flex:1;text-align:center;}
+.fake-toolbar{background:var(--bg3);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.fb{background:#1e2535;border:1px solid #2a3347;border-radius:5px;padding:4px 9px;font-family:var(--mono);font-size:11px;color:var(--text2);}
+.fb.y{color:var(--yellow);border-color:#4a3a10;}
+.fb.r{color:var(--red);border-color:#7a2020;}
+.fb.g{color:var(--green);border-color:#1a5040;margin-left:auto;}
+.fs{background:#1e2535;border:1px solid #2a3347;border-radius:5px;padding:4px 10px;font-family:var(--mono);font-size:11px;color:var(--text3);width:130px;}
+.ft{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;}
+.ft th{padding:7px 12px;text-align:left;color:var(--text3);border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.5px;}
+.ft td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text2);}
+.ft tr:hover td{background:rgba(255,255,255,.02);}
+.np{background:#1e2535;border-radius:4px;padding:1px 7px;color:var(--accent2);}
+.btv{background:#0d2d4a;color:#5aadff;padding:1px 7px;border-radius:20px;font-size:10px;}
+.br{background:#2a1a0d;color:#f79c4f;padding:1px 7px;border-radius:20px;font-size:10px;}
+.cn{color:var(--text);font-weight:600;}
 
-/* ── SCREEN PREVIEW ── */
-.screen-wrap {
-  position: relative; z-index: 1;
-  max-width: 900px; margin: 0 auto 100px;
-  padding: 0 24px;
-  animation: fadeUp .8s .5s ease both;
-}
-.screen {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 60px rgba(59,130,246,.08);
-}
-.screen-bar {
-  background: var(--bg3);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 16px;
-  display: flex; align-items: center; gap: 10px;
-}
-.screen-dots { display: flex; gap: 6px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; }
-.screen-title {
-  font-family: var(--mono); font-size: 12px; color: var(--text3);
-  flex: 1; text-align: center;
-}
-.screen-body { padding: 0; }
-.fake-toolbar {
-  background: var(--bg3);
-  border-bottom: 1px solid var(--border);
-  padding: 8px 14px;
-  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-}
-.fake-btn {
-  background: #1e2535; border: 1px solid #2a3347; border-radius: 5px;
-  padding: 4px 10px; font-family: var(--mono); font-size: 11px; color: var(--text2);
-}
-.fake-btn.accent { color: var(--yellow); border-color: #4a3a10; }
-.fake-btn.danger { color: var(--red); border-color: #7a2020; }
-.fake-btn.green  { color: var(--green); border-color: #1a5040; }
-.fake-search { background: #1e2535; border: 1px solid #2a3347; border-radius: 5px; padding: 4px 12px; font-family: var(--mono); font-size: 11px; color: var(--text3); width: 140px; }
-.fake-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
-.fake-table th { padding: 7px 12px; text-align: left; color: var(--text3); border-bottom: 1px solid var(--border); font-size: 10px; text-transform: uppercase; letter-spacing: .5px; }
-.fake-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text2); }
-.fake-table tr:hover td { background: rgba(255,255,255,.02); }
-.ch-num-pill { background: #1e2535; border-radius: 4px; padding: 1px 7px; color: var(--accent2); }
-.badge-tv { background: #0d2d4a; color: #5aadff; padding: 1px 7px; border-radius: 20px; font-size: 10px; }
-.badge-r  { background: #2a1a0d; color: #f79c4f; padding: 1px 7px; border-radius: 20px; font-size: 10px; }
-.ch-name  { color: var(--text); font-weight: 600; }
+/* SECTIONS */
+section{position:relative;z-index:1;padding:80px 24px;}
+.section-inner{max-width:1000px;margin:0 auto;}
+.section-label{font-family:var(--mono);font-size:11px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-1px;margin-bottom:16px;}
+[dir=rtl] .section-title{letter-spacing:0;}
+.section-sub{color:var(--text2);font-family:var(--mono);font-size:13px;max-width:500px;line-height:1.7;}
 
-/* ── SECTION ── */
-section { position: relative; z-index: 1; padding: 80px 24px; }
-.section-inner { max-width: 1000px; margin: 0 auto; }
-.section-label {
-  font-family: var(--mono); font-size: 11px; color: var(--accent2);
-  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
-}
-.section-title { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
-.section-sub { color: var(--text2); font-family: var(--mono); font-size: 13px; max-width: 500px; line-height: 1.7; }
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:48px;}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:22px;transition:border-color .2s,box-shadow .2s;}
+.feature-card:hover{border-color:var(--border2);box-shadow:0 0 30px rgba(59,130,246,.06);}
+.feature-icon{width:38px;height:38px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px;}
+.feature-card h3{font-size:14px;font-weight:600;margin-bottom:7px;}
+.feature-card p{font-family:var(--mono);font-size:12px;color:var(--text2);line-height:1.6;}
 
-/* ── FEATURES GRID ── */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-  margin-top: 48px;
-}
-.feature-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 24px;
-  transition: border-color .2s, box-shadow .2s;
-}
-.feature-card:hover {
-  border-color: var(--border2);
-  box-shadow: 0 0 30px rgba(59,130,246,.06);
-}
-.feature-icon {
-  width: 40px; height: 40px; border-radius: 8px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; margin-bottom: 16px;
-}
-.feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-.feature-card p { font-family: var(--mono); font-size: 12px; color: var(--text2); line-height: 1.6; }
+/* STEPS */
+.steps{margin-top:48px;display:flex;flex-direction:column;}
+.step{display:flex;gap:22px;padding:26px 0;border-bottom:1px solid var(--border);}
+.step:last-child{border-bottom:none;}
+.step-num{flex-shrink:0;width:36px;height:36px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent2);margin-top:2px;}
+.step-body h3{font-size:15px;font-weight:600;margin-bottom:6px;}
+.step-body p{font-family:var(--mono);font-size:12px;color:var(--text2);line-height:1.7;}
+.step-body code{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11px;color:var(--accent2);}
 
-/* ── HOW TO USE ── */
-.steps { margin-top: 48px; display: flex; flex-direction: column; gap: 0; }
-.step {
-  display: flex; gap: 24px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--border);
-}
-.step:last-child { border-bottom: none; }
-.step-num {
-  flex-shrink: 0;
-  width: 36px; height: 36px;
-  background: var(--bg3);
-  border: 1px solid var(--border2);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--mono); font-size: 13px; font-weight: 600;
-  color: var(--accent2);
-  margin-top: 2px;
-}
-.step-body h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-.step-body p  { font-family: var(--mono); font-size: 12px; color: var(--text2); line-height: 1.7; }
-.step-body code {
-  background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 4px; padding: 1px 6px;
-  font-family: var(--mono); font-size: 11px; color: var(--accent2);
-}
+/* DEVICES */
+.devices-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin-top:36px;}
+.device-tag{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:11px 14px;font-family:var(--mono);font-size:12px;color:var(--text2);display:flex;align-items:center;gap:7px;}
+.device-tag::before{content:'📺';font-size:13px;}
 
-/* ── DEVICES ── */
-.devices-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px;
-  margin-top: 40px;
-}
-.device-tag {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text2);
-  display: flex; align-items: center; gap: 8px;
-}
-.device-tag::before { content: '📺'; font-size: 14px; }
+/* FAQ */
+.faq{margin-top:44px;display:flex;flex-direction:column;gap:2px;}
+.faq-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-family:var(--display);font-size:14px;font-weight:600;padding:17px 18px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:background .15s;}
+[dir=rtl] .faq-q{text-align:right;}
+.faq-q:hover{background:rgba(255,255,255,.02);}
+.faq-arrow{color:var(--text3);font-size:11px;transition:transform .2s;flex-shrink:0;}
+.faq-item.open .faq-arrow{transform:rotate(180deg);}
+.faq-a{display:none;padding:0 18px 16px;font-family:var(--mono);font-size:12px;color:var(--text2);line-height:1.7;border-top:1px solid var(--border);padding-top:13px;}
+.faq-item.open .faq-a{display:block;}
 
-/* ── FAQ ── */
-.faq { margin-top: 48px; display: flex; flex-direction: column; gap: 2px; }
-.faq-item {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.faq-q {
-  width: 100%; background: none; border: none; color: var(--text);
-  font-family: var(--display); font-size: 14px; font-weight: 600;
-  padding: 18px 20px; text-align: left; cursor: pointer;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  transition: background .15s;
-}
-.faq-q:hover { background: rgba(255,255,255,.02); }
-.faq-arrow { color: var(--text3); font-size: 12px; transition: transform .2s; flex-shrink: 0; }
-.faq-item.open .faq-arrow { transform: rotate(180deg); }
-.faq-a {
-  display: none;
-  padding: 0 20px 18px;
-  font-family: var(--mono); font-size: 13px; color: var(--text2); line-height: 1.7;
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-}
-.faq-item.open .faq-a { display: block; }
+/* CTA */
+.cta-banner{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:58px 40px;text-align:center;position:relative;overflow:hidden;margin:0 24px;}
+.cta-banner::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(59,130,246,.12),transparent 70%);pointer-events:none;}
+.cta-banner h2{font-size:clamp(22px,4vw,38px);font-weight:800;letter-spacing:-1px;margin-bottom:10px;}
+[dir=rtl] .cta-banner h2{letter-spacing:0;}
+.cta-banner p{font-family:var(--mono);font-size:13px;color:var(--text2);margin-bottom:26px;}
 
-/* ── CTA BANNER ── */
-.cta-banner {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  border-radius: 16px;
-  padding: 60px 40px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  margin: 0 24px;
-}
-.cta-banner::before {
-  content: '';
-  position: absolute;
-  top: -60px; left: 50%; transform: translateX(-50%);
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(59,130,246,.12), transparent 70%);
-  pointer-events: none;
-}
-.cta-banner h2 { font-size: clamp(24px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
-.cta-banner p  { font-family: var(--mono); font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.footer-logo{font-family:var(--mono);font-size:13px;color:var(--text3);}
+.footer-note{font-family:var(--mono);font-size:12px;color:var(--text3);}
 
-/* ── FOOTER ── */
-footer {
-  position: relative; z-index: 1;
-  border-top: 1px solid var(--border);
-  padding: 32px 40px;
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-}
-.footer-logo { font-family: var(--mono); font-size: 13px; color: var(--text3); }
-.footer-note { font-family: var(--mono); font-size: 12px; color: var(--text3); }
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 640px) {
-  nav { padding: 0 20px; gap: 16px; }
-  nav a.hide-mobile { display: none; }
-  .step { flex-direction: column; gap: 12px; }
-  .cta-banner { padding: 40px 24px; margin: 0 16px; }
-  footer { flex-direction: column; text-align: center; padding: 24px; }
+@media(max-width:640px){
+  nav{padding:0 16px;gap:12px;}
+  .hide-mob{display:none;}
+  .step{flex-direction:column;gap:10px;}
+  .cta-banner{padding:36px 20px;margin:0 12px;}
+  footer{flex-direction:column;text-align:center;padding:20px;}
 }
 </style>
 </head>
@@ -380,72 +144,55 @@ footer {
 
 <nav>
   <a class="nav-logo" href="#">📺 TLL<span>Editor</span></a>
-  <a href="#features" class="hide-mobile">Features</a>
-  <a href="#how-to-use" class="hide-mobile">How to Use</a>
-  <a href="#faq" class="hide-mobile">FAQ</a>
-  <a href="LG_Channel_Editor.html" class="nav-cta">Launch Editor →</a>
+  <a href="#features"   class="hide-mob" data-en="Features"    data-ar="المميزات">Features</a>
+  <a href="#how-to-use" class="hide-mob" data-en="How to Use"  data-ar="طريقة الاستخدام">How to Use</a>
+  <a href="#faq"        class="hide-mob" data-en="FAQ"         data-ar="أسئلة شائعة">FAQ</a>
+  <button class="lang-toggle" onclick="toggleLang()" id="langBtn">عربي</button>
+  <a href="LG_Channel_Editor.html" class="nav-cta" data-en="Launch Editor →" data-ar="فتح المحرر →">Launch Editor →</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-label">Free · No Installation · Works Offline</div>
-  <h1>Edit your LG TV<br>channel list <em>your way</em></h1>
-  <p class="hero-sub">
-    A browser-based editor for LG Smart TV <code style="background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;font-family:var(--mono)">.TLL</code> backup files.
-    Reorder, rename, delete and organize your channels — no software needed.
-  </p>
+  <div class="hero-label" data-en="Free · No Installation · Works Offline" data-ar="مجاني · بدون تثبيت · يعمل بدون إنترنت">Free · No Installation · Works Offline</div>
+  <h1 data-en-html="Edit your LG TV<br>channel list <em>your way</em>" data-ar-html="نظّم قنوات تلفزيون LG<br><em>بالطريقة التي تريدها</em>">Edit your LG TV<br>channel list <em>your way</em></h1>
+  <p class="hero-sub" data-en-html='A browser-based editor for LG Smart TV <code style="background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;font-family:var(--mono)">.TLL</code> backup files. Reorder, rename, delete and organize your channels — no software needed.' data-ar-html='أداة تعمل في المتصفح لتعديل ملفات <code style="background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;font-family:var(--mono)">.TLL</code> لتلفزيونات LG الذكية. رتّب قنواتك وأعد تسميتها واحذف ما لا تريده — بدون أي برنامج.'>A browser-based editor for LG Smart TV <code style="background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;font-family:var(--mono)">.TLL</code> backup files. Reorder, rename, delete and organize your channels — no software needed.</p>
   <div class="hero-actions">
-    <a href="LG_Channel_Editor.html" class="btn-primary">Open the Editor →</a>
-    <a href="#how-to-use" class="btn-ghost">See how it works</a>
+    <a href="LG_Channel_Editor.html" class="btn-primary" data-en="Open the Editor →" data-ar="افتح المحرر →">Open the Editor →</a>
+    <a href="#how-to-use" class="btn-ghost" data-en="See how it works" data-ar="كيف يعمل؟">See how it works</a>
   </div>
-  <p class="hero-note"><span>✓</span> Your file never leaves your device &nbsp;·&nbsp; <span>✓</span> 100% free &nbsp;·&nbsp; <span>✓</span> Arabic & English UI</p>
+  <p class="hero-note" data-en-html="<span>✓</span> Your file never leaves your device &nbsp;·&nbsp; <span>✓</span> 100% free &nbsp;·&nbsp; <span>✓</span> Arabic &amp; English UI" data-ar-html="<span>✓</span> ملفك لا يغادر جهازك &nbsp;·&nbsp; <span>✓</span> مجاني 100% &nbsp;·&nbsp; <span>✓</span> واجهة عربية وإنجليزية"><span>✓</span> Your file never leaves your device &nbsp;·&nbsp; <span>✓</span> 100% free &nbsp;·&nbsp; <span>✓</span> Arabic &amp; English UI</p>
 </section>
 
 <!-- SCREEN PREVIEW -->
 <div class="screen-wrap reveal">
   <div class="screen">
     <div class="screen-bar">
-      <div class="screen-dots">
-        <div class="dot" style="background:#f87171"></div>
-        <div class="dot" style="background:#f5c842"></div>
-        <div class="dot" style="background:#22d3a0"></div>
-      </div>
+      <div class="screen-dots"><div class="dot" style="background:#f87171"></div><div class="dot" style="background:#f5c842"></div><div class="dot" style="background:#22d3a0"></div></div>
       <div class="screen-title">GlobalClone00001.TLL — LG 43LM6300PVB — 1196 channels</div>
       <div></div>
     </div>
     <div class="fake-toolbar">
-      <div class="fake-search">🔍 Search channels…</div>
-      <div class="fake-btn">All types ▾</div>
-      <div class="fake-btn">All status ▾</div>
-      <div class="fake-btn">Select All</div>
-      <div class="fake-btn">Select Ch 0</div>
-      <div class="fake-btn accent">⬆ Move to Top</div>
-      <div class="fake-btn accent">⬆ Move to #</div>
-      <div class="fake-btn danger">🗑 Delete</div>
-      <div class="fake-btn green" style="margin-left:auto">⬇ Export TLL</div>
+      <div class="fs">🔍 Search channels…</div>
+      <div class="fb">All types ▾</div>
+      <div class="fb">All status ▾</div>
+      <div class="fb">Select All</div>
+      <div class="fb">Select Ch 0</div>
+      <div class="fb y">⬆ Move to Top</div>
+      <div class="fb y">⬆ Move to #</div>
+      <div class="fb r">🗑 Delete</div>
+      <div class="fb g">⬇ Export TLL</div>
     </div>
-    <div class="screen-body">
-      <table class="fake-table">
-        <thead>
-          <tr>
-            <th style="width:32px"><input type="checkbox" disabled></th>
-            <th style="width:70px"># Num</th>
-            <th>Channel Name</th>
-            <th style="width:70px">Type</th>
-            <th style="width:110px">Status</th>
-            <th style="width:120px;text-align:center">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><input type="checkbox" checked disabled></td><td><span class="ch-num-pill">1</span></td><td class="ch-name">MBC 1</td><td><span class="badge-tv">TV</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
-          <tr><td><input type="checkbox" checked disabled></td><td><span class="ch-num-pill">2</span></td><td class="ch-name">MBC 2</td><td><span class="badge-tv">TV</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
-          <tr><td><input type="checkbox" disabled></td><td><span class="ch-num-pill">3</span></td><td class="ch-name">Al Jazeera</td><td><span class="badge-tv">TV</span></td><td><span style="background:#3a1010;color:#f76e6e;padding:1px 5px;border-radius:3px;font-size:10px">BLK</span></td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔓 🗑</td></tr>
-          <tr><td><input type="checkbox" disabled></td><td><span class="ch-num-pill">19</span></td><td class="ch-name">Cartoon Network</td><td><span class="badge-tv">TV</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
-          <tr style="opacity:.35"><td><input type="checkbox" disabled></td><td><span class="ch-num-pill">0</span></td><td class="ch-name" style="color:#7a8aaa">OSNtv Movies</td><td><span class="badge-tv">TV</span></td><td><span style="background:#2a1a1a;color:#f76e6eaa;padding:1px 5px;border-radius:3px;font-size:10px">DEL</span></td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
-          <tr><td><input type="checkbox" disabled></td><td><span class="ch-num-pill">385</span></td><td class="ch-name">MBC FM</td><td><span class="badge-r">Radio</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <table class="ft">
+      <thead><tr><th style="width:32px"><input type="checkbox" disabled></th><th style="width:68px"># Num</th><th>Channel Name</th><th style="width:68px">Type</th><th style="width:108px">Status</th><th style="width:118px;text-align:center">Actions</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" checked disabled></td><td><span class="np">1</span></td><td class="cn">MBC 1</td><td><span class="btv">TV</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
+        <tr><td><input type="checkbox" checked disabled></td><td><span class="np">2</span></td><td class="cn">MBC 2</td><td><span class="btv">TV</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
+        <tr><td><input type="checkbox" disabled></td><td><span class="np">3</span></td><td class="cn">Al Jazeera</td><td><span class="btv">TV</span></td><td><span style="background:#3a1010;color:#f76e6e;padding:1px 5px;border-radius:3px;font-size:10px">BLK</span></td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔓 🗑</td></tr>
+        <tr><td><input type="checkbox" disabled></td><td><span class="np">19</span></td><td class="cn">Cartoon Network</td><td><span class="btv">TV</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
+        <tr style="opacity:.35"><td><input type="checkbox" disabled></td><td><span class="np">0</span></td><td class="cn" style="color:#7a8aaa">OSNtv Movies</td><td><span class="btv">TV</span></td><td><span style="background:#2a1a1a;color:#f76e6eaa;padding:1px 5px;border-radius:3px;font-size:10px">DEL</span></td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
+        <tr><td><input type="checkbox" disabled></td><td><span class="np">385</span></td><td class="cn">MBC FM</td><td><span class="br">Radio</span></td><td style="color:#22d3a0;font-size:11px">Active</td><td style="text-align:center;color:#3d4d6a">▲ ▼ ✏️ 🔒 🗑</td></tr>
+      </tbody>
+    </table>
   </div>
 </div>
 
@@ -453,56 +200,20 @@ footer {
 <section id="features">
   <div class="section-inner">
     <div class="reveal">
-      <div class="section-label">Features</div>
-      <h2 class="section-title">Everything you need,<br>nothing you don't</h2>
-      <p class="section-sub">Designed for LG TV owners who want full control over their channel list without complicated software.</p>
+      <div class="section-label" data-en="Features" data-ar="المميزات">Features</div>
+      <h2 class="section-title" data-en="Everything you need,<br>nothing you don't" data-en-html="Everything you need,<br>nothing you don't" data-ar-html="كل ما تحتاجه،<br>بدون تعقيد">Everything you need,<br>nothing you don't</h2>
+      <p class="section-sub" data-en="Designed for LG TV owners who want full control over their channel list without complicated software." data-ar="صُمِّمت لمالكي تلفزيونات LG الذين يريدون تحكماً كاملاً في قائمة قنواتهم بدون برامج معقدة.">Designed for LG TV owners who want full control over their channel list without complicated software.</p>
     </div>
     <div class="features-grid">
-      <div class="feature-card reveal">
-        <div class="feature-icon">🗑</div>
-        <h3>Permanent Delete</h3>
-        <p>Physically removes channels from the TLL file — not just hidden or flagged. Also bulk-purge all channels marked as "isDeleted" in one click.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">⬆</div>
-        <h3>Move Channels</h3>
-        <p>Move selected channels to the top or to any specific number (e.g. start at Ch 10). Use ▲ ▼ buttons for fine-tuning row by row.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">☑</div>
-        <h3>Shift-Select</h3>
-        <p>Click a checkbox, then Shift+click another to instantly select a whole range of channels — just like a file manager.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">✏️</div>
-        <h3>Inline Editing</h3>
-        <p>Click any channel name or number directly in the table to edit it. No dialogs, no extra steps. Fast and natural.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🔍</div>
-        <h3>Filter & Search</h3>
-        <p>Search by name or number. Filter by type (TV / Radio) or status (Active, Blocked, Skipped, isDeleted). Find anything instantly.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🌐</div>
-        <h3>Arabic & English</h3>
-        <p>Full Arabic interface with RTL layout, or switch to English — one button in the top corner toggles the whole UI instantly.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🔒</div>
-        <h3>Block & Skip</h3>
-        <p>Block channels (requires PIN to watch) or mark them as skipped so they're excluded when browsing but still visible in the list.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">💾</div>
-        <h3>Export Ready</h3>
-        <p>One click exports your edited file as a valid <code>.TLL</code> file with the original filename, ready to load onto your TV via USB.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🔐</div>
-        <h3>100% Private</h3>
-        <p>Everything runs in your browser. Your TLL file is never uploaded anywhere. Works completely offline once the page is loaded.</p>
-      </div>
+      <div class="feature-card reveal"><div class="feature-icon">🗑</div><h3 data-en="Permanent Delete" data-ar="حذف نهائي">Permanent Delete</h3><p data-en='Physically removes channels from the TLL file — not just hidden or flagged. Also bulk-purge all "isDeleted" channels in one click.' data-ar='يحذف القنوات نهائياً من ملف TLL — لا مجرد إخفاء. احذف كل القنوات المعلَّمة كـ"isDeleted" بضغطة واحدة.'>Physically removes channels from the TLL file — not just hidden or flagged. Also bulk-purge all "isDeleted" channels in one click.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">⬆</div><h3 data-en="Move Channels" data-ar="نقل القنوات">Move Channels</h3><p data-en="Move selected channels to the top or to any specific number (e.g. start at Ch 10). Use ▲ ▼ for fine row-by-row control." data-ar="انقل القنوات المحددة للأعلى أو لأي رقم محدد (مثلاً ابدأ من القناة 10). استخدم ▲ ▼ للتحريك سطراً بسطر.">Move selected channels to the top or to any specific number (e.g. start at Ch 10). Use ▲ ▼ for fine row-by-row control.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">☑</div><h3 data-en="Shift-Select" data-ar="تحديد بالـ Shift">Shift-Select</h3><p data-en="Click a checkbox, then Shift+click another to instantly select a whole range — just like a file manager." data-ar="اضغط على خانة، ثم Shift+ضغطة على أخرى لتحديد نطاق كامل من القنوات دفعةً واحدة.">Click a checkbox, then Shift+click another to instantly select a whole range — just like a file manager.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">✏️</div><h3 data-en="Inline Editing" data-ar="تعديل مباشر">Inline Editing</h3><p data-en="Click any channel name or number directly in the table to edit it. No dialogs, no extra steps." data-ar="اضغط على أي اسم أو رقم قناة مباشرةً في الجدول لتعديله. بدون نوافذ إضافية.">Click any channel name or number directly in the table to edit it. No dialogs, no extra steps.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🔍</div><h3 data-en="Filter & Search" data-ar="بحث وفلترة">Filter & Search</h3><p data-en="Search by name or number. Filter by type (TV/Radio) or status (Active, Blocked, Skipped, isDeleted)." data-ar="ابحث بالاسم أو الرقم. صفّي حسب النوع (تلفاز/راديو) أو الحالة (نشط، محجوب، متجاوز، محذوف).">Search by name or number. Filter by type (TV/Radio) or status (Active, Blocked, Skipped, isDeleted).</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🌐</div><h3 data-en="Arabic & English" data-ar="عربي وإنجليزي">Arabic & English</h3><p data-en="Full Arabic interface with RTL layout, or English — toggle with one button. Both languages fully supported." data-ar="واجهة عربية كاملة مع دعم RTL، أو إنجليزية — زر واحد يبدّل بينهما فوراً.">Full Arabic interface with RTL layout, or English — toggle with one button. Both languages fully supported.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🔒</div><h3 data-en="Block & Skip" data-ar="حجب وتخطي">Block & Skip</h3><p data-en="Block channels (requires PIN) or skip them so they're hidden while browsing but still in the list." data-ar="احجب قنوات (تتطلب رمز PIN) أو تخطَّها لتُستبعد أثناء التصفح مع بقائها في القائمة.">Block channels (requires PIN) or skip them so they're hidden while browsing but still in the list.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">💾</div><h3 data-en="Export Ready" data-ar="تصدير فوري">Export Ready</h3><p data-en="One click exports a valid .TLL file with the original filename, ready to load onto your TV via USB." data-ar="بضغطة واحدة تصدير ملف .TLL صحيح باسمه الأصلي، جاهز للتحميل على التلفزيون عبر USB.">One click exports a valid .TLL file with the original filename, ready to load onto your TV via USB.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🔐</div><h3 data-en="100% Private" data-ar="خصوصية تامة">100% Private</h3><p data-en="Everything runs in your browser. Your TLL file is never uploaded anywhere. Works completely offline." data-ar="كل شيء يعمل في متصفحك. ملفك لا يُرفع لأي مكان. يعمل بالكامل بدون إنترنت.">Everything runs in your browser. Your TLL file is never uploaded anywhere. Works completely offline.</p></div>
     </div>
   </div>
 </section>
@@ -511,67 +222,60 @@ footer {
 <section id="how-to-use" style="border-top:1px solid var(--border)">
   <div class="section-inner">
     <div class="reveal">
-      <div class="section-label">How to Use</div>
-      <h2 class="section-title">Up and running<br>in 4 steps</h2>
+      <div class="section-label" data-en="How to Use" data-ar="طريقة الاستخدام">How to Use</div>
+      <h2 class="section-title" data-en-html="Up and running<br>in 4 steps" data-ar-html="جاهز للعمل<br>في 4 خطوات">Up and running<br>in 4 steps</h2>
     </div>
     <div class="steps">
       <div class="step reveal">
         <div class="step-num">01</div>
         <div class="step-body">
-          <h3>Back up your TV channels</h3>
-          <p>On your LG TV go to <code>Settings → General → Clone Product → Export to USB</code>. Insert a USB stick and save the file — it will be named <code>GlobalClone00001.TLL</code>.</p>
+          <h3 data-en="Back up your TV channels" data-ar="احتفظ بنسخة احتياطية من قنوات تلفزيونك">Back up your TV channels</h3>
+          <p data-en-html="On your LG TV go to <code>Settings → General → Clone Product → Export to USB</code>. Insert a USB stick — the file will be named <code>GlobalClone00001.TLL</code>." data-ar-html="على تلفزيون LG اذهب إلى <code>الإعدادات ← عام ← نسخ المنتج ← تصدير إلى USB</code>. أدخل فلاشة USB — سيُسمَّى الملف <code>GlobalClone00001.TLL</code>.">On your LG TV go to <code>Settings → General → Clone Product → Export to USB</code>. Insert a USB stick — the file will be named <code>GlobalClone00001.TLL</code>.</p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num">02</div>
         <div class="step-body">
-          <h3>Open the editor and load your file</h3>
-          <p>Click <strong>Open the Editor</strong>, then drag and drop your <code>.TLL</code> file onto the editor, or click "Choose File" to browse. Your channels will load instantly.</p>
+          <h3 data-en="Open the editor and load your file" data-ar="افتح المحرر وحمّل ملفك">Open the editor and load your file</h3>
+          <p data-en-html='Click <strong>Open the Editor</strong>, then drag and drop your <code>.TLL</code> file, or click "Choose File". Your channels load instantly.' data-ar-html='اضغط <strong>افتح المحرر</strong>، ثم اسحب ملف <code>.TLL</code> أو اضغط "اختر ملفاً". تُحمَّل قنواتك فوراً.'>Click <strong>Open the Editor</strong>, then drag and drop your <code>.TLL</code> file, or click "Choose File". Your channels load instantly.</p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num">03</div>
         <div class="step-body">
-          <h3>Edit your channels</h3>
-          <p>Use the toolbar to search, filter, select and edit. Delete unwanted channels permanently, reorder your favourites to the top, rename channels, or block content. Use Shift+click to select large ranges at once.</p>
+          <h3 data-en="Edit your channels" data-ar="عدّل قنواتك">Edit your channels</h3>
+          <p data-en="Use the toolbar to search, filter, select and edit. Delete unwanted channels, reorder favourites to the top, rename channels, or block content. Use Shift+click to select large ranges at once." data-ar="استخدم شريط الأدوات للبحث والفلترة والتحديد والتعديل. احذف القنوات غير المرغوبة، رتّب المفضلة للأعلى، أعد التسمية، أو احجب المحتوى. استخدم Shift+ضغط لتحديد نطاقات كبيرة دفعةً واحدة.">Use the toolbar to search, filter, select and edit. Delete unwanted channels, reorder favourites to the top, rename channels, or block content. Use Shift+click to select large ranges at once.</p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num">04</div>
         <div class="step-body">
-          <h3>Export and load back onto your TV</h3>
-          <p>Click <code>⬇ Export TLL</code> to download the edited file. Copy it to a USB stick, then on your TV go to <code>Settings → General → Clone Product → Import from USB</code>.</p>
+          <h3 data-en="Export and load back onto your TV" data-ar="صدّر الملف وحمّله على التلفزيون">Export and load back onto your TV</h3>
+          <p data-en-html="Click <code>⬇ Export TLL</code> to download the edited file. Copy it to a USB stick, then on your TV: <code>Settings → General → Clone Product → Import from USB</code>." data-ar-html="اضغط <code>⬇ تصدير TLL</code> لتنزيل الملف. انسخه إلى USB، ثم على التلفزيون: <code>الإعدادات ← عام ← نسخ المنتج ← استيراد من USB</code>.">Click <code>⬇ Export TLL</code> to download the edited file. Copy it to a USB stick, then on your TV: <code>Settings → General → Clone Product → Import from USB</code>.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SUPPORTED DEVICES -->
+<!-- DEVICES -->
 <section style="border-top:1px solid var(--border)">
   <div class="section-inner">
     <div class="reveal">
-      <div class="section-label">Compatibility</div>
-      <h2 class="section-title">Works with LG Smart TVs<br>using DVB tuners</h2>
-      <p class="section-sub">Any LG TV that exports a <code>.TLL</code> file via the Clone Product feature should work. Tested models include:</p>
+      <div class="section-label" data-en="Compatibility" data-ar="التوافق">Compatibility</div>
+      <h2 class="section-title" data-en-html="Works with LG Smart TVs<br>using DVB tuners" data-ar-html="يعمل مع تلفزيونات LG الذكية<br>التي تستخدم موالفات DVB">Works with LG Smart TVs<br>using DVB tuners</h2>
+      <p class="section-sub" data-en-html='Any LG TV that exports a <code>.TLL</code> file via the Clone Product feature should work. Tested models include:' data-ar-html='أي تلفزيون LG يصدّر ملف <code>.TLL</code> عبر خاصية نسخ المنتج يجب أن يعمل. النماذج المُختبَرة تشمل:'>Any LG TV that exports a <code>.TLL</code> file via the Clone Product feature should work. Tested models include:</p>
     </div>
     <div class="devices-grid reveal">
-      <div class="device-tag">LG 43LM6300</div>
-      <div class="device-tag">LG 55SM8600</div>
-      <div class="device-tag">LG 49UK6300</div>
-      <div class="device-tag">LG 65SK8500</div>
-      <div class="device-tag">LG 32LM6300</div>
-      <div class="device-tag">LG 50UP7750</div>
-      <div class="device-tag">LG 55UN7300</div>
-      <div class="device-tag">LG 43UP7750</div>
-      <div class="device-tag">LG 75SM9000</div>
-      <div class="device-tag">LG OLED C9</div>
+      <div class="device-tag">LG 43LM6300</div><div class="device-tag">LG 55SM8600</div>
+      <div class="device-tag">LG 49UK6300</div><div class="device-tag">LG 65SK8500</div>
+      <div class="device-tag">LG 32LM6300</div><div class="device-tag">LG 50UP7750</div>
+      <div class="device-tag">LG 55UN7300</div><div class="device-tag">LG 43UP7750</div>
+      <div class="device-tag">LG 75SM9000</div><div class="device-tag">LG OLED C9</div>
       <div class="device-tag">LG OLED CX</div>
-      <div class="device-tag">+ most LG Smart TVs</div>
+      <div class="device-tag" data-en="+ most LG Smart TVs" data-ar="+ معظم تلفزيونات LG">+ most LG Smart TVs</div>
     </div>
-    <p class="reveal" style="margin-top:20px;font-family:var(--mono);font-size:12px;color:var(--text3)">
-      The editor works with the <code style="color:var(--text2)">DTV</code> channel section of TLL files. Satellite and cable channels are supported. ATV (analog) channels are not currently editable.
-    </p>
+    <p class="reveal" style="margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--text3)" data-en-html='The editor works with the <code style="color:var(--text2)">DTV</code> section of TLL files. Satellite and cable channels supported. ATV (analog) not currently editable.' data-ar-html='يعمل المحرر مع قسم <code style="color:var(--text2)">DTV</code> من ملفات TLL. القنوات الفضائية والكابلية مدعومة. القنوات التناظرية (ATV) غير قابلة للتعديل حالياً.'>The editor works with the <code style="color:var(--text2)">DTV</code> section of TLL files. Satellite and cable channels supported. ATV (analog) not currently editable.</p>
   </div>
 </section>
 
@@ -579,51 +283,37 @@ footer {
 <section id="faq" style="border-top:1px solid var(--border)">
   <div class="section-inner">
     <div class="reveal">
-      <div class="section-label">FAQ</div>
-      <h2 class="section-title">Common questions</h2>
+      <div class="section-label" data-en="FAQ" data-ar="أسئلة شائعة">FAQ</div>
+      <h2 class="section-title" data-en="Common questions" data-ar="أسئلة متكررة">Common questions</h2>
     </div>
     <div class="faq reveal">
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          Is this tool free? <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">Yes, completely free. There are no accounts, no subscriptions, no ads. The tool runs entirely in your browser.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-en="Is this tool free?" data-ar="هل الأداة مجانية؟">Is this tool free?</span><span class="faq-arrow">▼</span></button>
+        <div class="faq-a" data-en="Yes, completely free. No accounts, no subscriptions, no ads. The tool runs entirely in your browser." data-ar="نعم، مجانية تماماً. لا حسابات، لا اشتراكات، لا إعلانات. الأداة تعمل بالكامل في متصفحك.">Yes, completely free. No accounts, no subscriptions, no ads. The tool runs entirely in your browser.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          Is my TLL file uploaded to any server? <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">No. The entire editor runs locally in your browser using JavaScript. Your file is read directly from your computer and never sent anywhere. You can even use it offline after the page loads.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-en="Is my TLL file uploaded to any server?" data-ar="هل يُرفع ملف TLL الخاص بي إلى أي خادم؟">Is my TLL file uploaded to any server?</span><span class="faq-arrow">▼</span></button>
+        <div class="faq-a" data-en="No. Everything runs locally in your browser. Your file is never sent anywhere. You can even use it offline after the page loads." data-ar="لا. كل شيء يعمل محلياً في متصفحك. ملفك لا يُرسَل لأي مكان. يمكنك استخدامها بدون إنترنت بعد تحميل الصفحة.">No. Everything runs locally in your browser. Your file is never sent anywhere. You can even use it offline after the page loads.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          What's the difference between "Delete" and "Block"? <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">Delete permanently removes the channel from the TLL file — it will be gone from your TV entirely. Block keeps the channel but marks it as requiring a parental PIN to watch. Use Block if you want to restrict access; use Delete to clean up your channel list.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-en='What\'s the difference between "Delete" and "Block"?' data-ar='ما الفرق بين "حذف" و"حجب"؟'>What's the difference between "Delete" and "Block"?</span><span class="faq-arrow">▼</span></button>
+        <div class="faq-a" data-en="Delete permanently removes the channel from the file — gone from your TV entirely. Block keeps the channel but requires a parental PIN to watch. Use Block to restrict access; Delete to clean up your list." data-ar='الحذف يزيل القناة نهائياً من الملف — تختفي من تلفزيونك تماماً. الحجب يُبقي القناة لكن يتطلب رمز PIN الوالدي لمشاهدتها. استخدم الحجب لتقييد الوصول، والحذف لتنظيف قائمتك.'>Delete permanently removes the channel from the file — gone from your TV entirely. Block keeps the channel but requires a parental PIN to watch. Use Block to restrict access; Delete to clean up your list.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          What does "Purge isDeleted" do? <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">When your LG TV deletes a channel internally, it doesn't remove the entry — it just flags it with <code>isDeleted=1</code>. These entries still take up space and can cause confusion. "Purge isDeleted" finds all such flagged entries and physically removes them from the file.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-en='What does "Purge isDeleted" do?' data-ar='ماذا يفعل "حذف المعلَّمة"؟'>What does "Purge isDeleted" do?</span><span class="faq-arrow">▼</span></button>
+        <div class="faq-a" data-en-html='When your LG TV deletes a channel internally, it flags it with <code>isDeleted=1</code> instead of removing it. These entries take up space and cause confusion. "Purge isDeleted" physically removes all such entries from the file.' data-ar-html='عندما يحذف تلفزيون LG قناةً داخلياً، يضع عليها علامة <code>isDeleted=1</code> بدلاً من إزالتها. هذه المدخلات تستهلك مساحة وتسبب ارتباكاً. "حذف المعلَّمة" يزيلها فيزيائياً من الملف.'>When your LG TV deletes a channel internally, it flags it with <code>isDeleted=1</code> instead of removing it. These entries take up space and cause confusion. "Purge isDeleted" physically removes all such entries from the file.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          Will editing my TLL file break my TV? <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">The editor only modifies channel list data — it doesn't touch firmware, settings, or system configuration. Always keep a backup of your original TLL file before making changes, just in case.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-en="Will editing my TLL file break my TV?" data-ar="هل تعديل ملف TLL يمكن أن يُتلف تلفزيوني؟">Will editing my TLL file break my TV?</span><span class="faq-arrow">▼</span></button>
+        <div class="faq-a" data-en="The editor only modifies channel list data — it doesn't touch firmware or system settings. Always keep a backup of your original TLL file before making changes." data-ar="المحرر يعدّل بيانات قائمة القنوات فقط — لا يلمس البرنامج الثابت أو إعدادات النظام. احتفظ دائماً بنسخة احتياطية من ملف TLL الأصلي قبل إجراء أي تعديلات.">The editor only modifies channel list data — it doesn't touch firmware or system settings. Always keep a backup of your original TLL file before making changes.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          My TV model isn't listed — will it work? <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">Most likely yes. The editor works with any LG TV that exports a standard TLL file with a DTV channel section. Try loading your file — if channels appear in the table, you're good to go.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-en="My TV model isn't listed — will it work?" data-ar="موديل تلفزيوني غير مذكور — هل سيعمل؟">My TV model isn't listed — will it work?</span><span class="faq-arrow">▼</span></button>
+        <div class="faq-a" data-en="Most likely yes. Try loading your file — if channels appear in the table, you're good to go." data-ar="على الأرجح نعم. جرّب تحميل ملفك — إذا ظهرت القنوات في الجدول، كل شيء يعمل.">Most likely yes. Try loading your file — if channels appear in the table, you're good to go.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          Can I reorder channels so my favourite shows up as Ch 1? <span class="faq-arrow">▼</span>
-        </button>
-        <div class="faq-a">Yes. Select the channel, click "Move to Top" to give it the lowest channel number, or use "Move to #" with a specific number like 1. You can also use the ▲ ▼ buttons to nudge channels one position at a time.</div>
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-en="Can I make my favourite channel show as Ch 1?" data-ar="هل يمكنني جعل قناتي المفضلة تظهر كالقناة 1؟">Can I make my favourite channel show as Ch 1?</span><span class="faq-arrow">▼</span></button>
+        <div class="faq-a" data-en='Yes. Select it, use "Move to Top" for the lowest number, or "Move to #" and type 1. Use ▲ ▼ for fine-tuning.' data-ar='نعم. حددها، استخدم "نقل للأعلى" للحصول على أدنى رقم، أو "نقل إلى رقم" واكتب 1. استخدم ▲ ▼ للضبط الدقيق.'>Yes. Select it, use "Move to Top" for the lowest number, or "Move to #" and type 1. Use ▲ ▼ for fine-tuning.</div>
       </div>
     </div>
   </div>
@@ -632,26 +322,55 @@ footer {
 <!-- CTA -->
 <section style="padding:60px 0 80px">
   <div class="cta-banner reveal">
-    <h2>Ready to clean up<br>your channel list?</h2>
-    <p>Free, private, no installation needed. Works right in your browser.</p>
-    <a href="LG_Channel_Editor.html" class="btn-primary">Open the Editor →</a>
+    <h2 data-en-html="Ready to clean up<br>your channel list?" data-ar-html="هل أنت مستعد لتنظيم<br>قائمة قنواتك؟">Ready to clean up<br>your channel list?</h2>
+    <p data-en="Free, private, no installation needed. Works right in your browser." data-ar="مجاني، خاص، بدون تثبيت. يعمل مباشرةً في متصفحك.">Free, private, no installation needed. Works right in your browser.</p>
+    <a href="LG_Channel_Editor.html" class="btn-primary" data-en="Open the Editor →" data-ar="افتح المحرر →">Open the Editor →</a>
   </div>
 </section>
 
 <footer>
-  <div class="footer-logo">📺 TLLEditor — Free LG TV Channel Manager</div>
-  <div class="footer-note">Runs entirely in your browser · No data collected · No accounts needed</div>
+  <div class="footer-logo" data-en="📺 TLLEditor — Free LG TV Channel Manager" data-ar="📺 TLLEditor — مدير قنوات LG مجاني">📺 TLLEditor — Free LG TV Channel Manager</div>
+  <div class="footer-note" data-en="Runs in your browser · No data collected · No accounts needed" data-ar="يعمل في متصفحك · لا بيانات تُجمع · لا حسابات مطلوبة">Runs in your browser · No data collected · No accounts needed</div>
 </footer>
 
 <script>
+let lang = 'en';
+
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  applyLang();
+}
+
+function applyLang() {
+  const isAr = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = isAr ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = isAr ? 'English' : 'عربي';
+
+  // Simple text swap
+  document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+    if (el.tagName === 'INPUT' || el.tagName === 'OPTION') return;
+    el.textContent = isAr ? el.dataset.ar : el.dataset.en;
+  });
+
+  // HTML swap (for elements with <code> or <strong> inside)
+  document.querySelectorAll('[data-en-html]').forEach(el => {
+    el.innerHTML = isAr ? el.dataset.arHtml : el.dataset.enHtml;
+  });
+
+  // Title
+  document.title = isAr
+    ? 'محرر قنوات TLL — مدير قنوات LG مجاني'
+    : 'TLL Channel Editor — Free LG TV Channel Manager';
+}
+
 function toggleFaq(btn) {
-  const item = btn.closest('.faq-item');
-  item.classList.toggle('open');
+  btn.closest('.faq-item').classList.toggle('open');
 }
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
